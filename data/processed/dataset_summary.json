@@ -1,0 +1,42 @@
+{
+  "uci_raw_file": "D:\\Projects(Antigravity)\\ScamShield\\data\\raw\\SMSSpamCollection",
+  "uci_sha256": "7d039a24a6083ed9ef0f806ebad56bbb976e3aeb8de05669173bfdc4996c239d",
+  "augmented": true,
+  "augmented_count": 84,
+  "inspection": {
+    "total_raw_rows": 5656,
+    "invalid_labels_dropped": 0,
+    "empty_messages_dropped": 0,
+    "exact_duplicates_detected": 403,
+    "near_duplicates_detected": 469,
+    "conflicting_label_groups": 0,
+    "rows_after_deduplication": 5253,
+    "class_distribution": {
+      "ham": 4544,
+      "spam": 709
+    },
+    "spam_ratio": 0.135
+  },
+  "splits": {
+    "train": {
+      "rows": 3677,
+      "spam": 496,
+      "ham": 3181
+    },
+    "val": {
+      "rows": 525,
+      "spam": 71,
+      "ham": 454
+    },
+    "test": {
+      "rows": 1051,
+      "spam": 142,
+      "ham": 909
+    }
+  },
+  "source_breakdown": {
+    "uci_sms_spam_collection": 5169,
+    "augmented_modern_smishing": 84
+  },
+  "leakage_check_passed": true
+}

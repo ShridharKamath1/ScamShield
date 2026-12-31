@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: scamshield
+    runtime: python
+    plan: free
+    buildCommand: pip install --upgrade pip && pip install -r requirements.txt && python -m backend.ml_engine.train --augment
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: APP_ENV
+        value: production
+      - key: STORE_RAW_MESSAGES
+        value: "false"
+      - key: DATABASE_PATH
+        value: /var/data/scamshield.db
+      - key: MODEL_PATH
+        value: ./models/scamshield_model.joblib
+      - key: METADATA_PATH
+        value: ./models/model_metadata.json
+      - key: METRICS_PATH
+        value: ./models/evaluation_metrics.json
+      - key: CORS_ORIGINS
+        value: "*"
+    # Persistent disk requires a paid Render instance; on the free tier,
+    # omit the disk section and use DATABASE_PATH=./data/scamshield.db
+    # (note: SQLite data will reset across deploys/restarts on free ephemeral storage).
+    # disk:
+    #   name: scamshield-data
+    #   mountPath: /var/data
+    #   sizeGB: 1

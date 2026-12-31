@@ -1,0 +1,1 @@
+"""ScamShield Pydantic schemas."""

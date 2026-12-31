@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment & Secrets
+.env
+.env.local
+
+# Local Database & Temp Files
+data/scamshield.db
+data/scamshield.db-shm
+data/scamshield.db-wal
+*.db
+*.sqlite
+*.sqlite3
+
+# Note: keep models/*.joblib and models/*.json committed if deploying without build-time training,
+# or exclude below if training during CI/CD build.
+# data/raw/*.zip
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
